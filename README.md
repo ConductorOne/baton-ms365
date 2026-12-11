@@ -4,7 +4,7 @@
 
 `baton-ms365` is a connector for MS365 built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It works with [Microsoft Graph API](https://learn.microsoft.com/en-gb/graph/api/overview?view=graph-rest-1.0).
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -32,14 +32,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_MS365_TENANT_ID=uuid BATON_MS365_CLIENT_ID=another-uuid BATON_MS365_CLIENT_SECRET=secret ghcr.io/conductorone/baton-ms365:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_MS365_TENANT_ID=uuid BATON_MS365_CLIENT_ID=another-uuid BATON_MS365_CLIENT_SECRET=secret public.ecr.aws/conductorone/baton-ms365:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-ms365/cmd/baton-ms365@main
 
 BATON_MS365_TENANT_ID=uuid BATON_MS365_CLIENT_ID=another-uuid BATON_MS365_CLIENT_SECRET=secret baton-ms365
